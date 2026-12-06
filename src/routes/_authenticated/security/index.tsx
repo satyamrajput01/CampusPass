@@ -77,11 +77,9 @@ function SecurityScanner() {
 
   const verifyMut = useMutation({
     mutationFn: (token: string) => {
-      console.log("Verifying token:", token.substring(0, 10) + "...");
       return verifyFn({ data: { token } }) as Promise<Verified>;
     },
     onSuccess: (r) => {
-      console.log("Verification result:", r);
       setResult(r);
     },
     onError: (e: Error) => {

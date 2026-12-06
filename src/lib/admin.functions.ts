@@ -16,7 +16,7 @@ const StudentRow = z.object({
 
 export const adminImportStudents = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         rows: z.array(StudentRow).min(1).max(1000),

@@ -39,9 +39,12 @@ export const Route = createFileRoute("/api/integration/attendance-sync")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        console.log("Attendance Sync endpoint hit");
-        console.log(attendanceSyncApiKey);
-        console.log(request.headers.get("x-api-key"));
+        if (!attendanceSyncApiKey && !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+          return Response.json(
+            { error: "Integration authentication is not configured" },
+            { status: 503 },
+          );
+        }
 
         if (!isAuthorized(request)) {
           return Response.json({ error: "Unauthorized" }, { status: 401 });

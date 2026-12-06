@@ -27,7 +27,7 @@ function isValidIndianPhone(value: string) {
 }
 
 export const studentSelfSignup = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         full_name: z.string().trim().min(2).max(120),
@@ -152,7 +152,7 @@ export const studentSelfSignup = createServerFn({ method: "POST" })
  * Returns 403 Forbidden for unauthorized users.
  */
 export const mentorSelfSignup = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         full_name: z.string().trim().min(2).max(120),
@@ -252,7 +252,7 @@ export const mentorSelfSignup = createServerFn({ method: "POST" })
  * Returns 403 Forbidden for unauthorized users.
  */
 export const hodSelfSignup = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         full_name: z.string().trim().min(2).max(120),

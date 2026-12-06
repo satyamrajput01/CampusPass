@@ -9,57 +9,46 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as StudentSignupRouteImport } from './routes/student/signup'
-import { Route as StudentLoginRouteImport } from './routes/student/login'
-import { Route as MentorSignupRouteImport } from './routes/mentor/signup'
-import { Route as MentorLoginRouteImport } from './routes/mentor/login'
-import { Route as HodSignupRouteImport } from './routes/hod/signup'
-import { Route as HodLoginRouteImport } from './routes/hod/login'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedStudentIndexRouteImport } from './routes/_authenticated/student/index'
-import { Route as AuthenticatedSecurityIndexRouteImport } from './routes/_authenticated/security/index'
-import { Route as AuthenticatedMentorIndexRouteImport } from './routes/_authenticated/mentor/index'
-import { Route as AuthenticatedHodIndexRouteImport } from './routes/_authenticated/hod/index'
+import { Route as HodLoginRouteImport } from './routes/hod/login'
+import { Route as HodSignupRouteImport } from './routes/hod/signup'
+import { Route as MentorLoginRouteImport } from './routes/mentor/login'
+import { Route as MentorSignupRouteImport } from './routes/mentor/signup'
+import { Route as StudentLoginRouteImport } from './routes/student/login'
+import { Route as StudentSignupRouteImport } from './routes/student/signup'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
-import { Route as ApiIntegrationAttendanceSyncRouteImport } from './routes/api/integration/attendance-sync'
-import { Route as AuthenticatedStudentNotificationsRouteImport } from './routes/_authenticated/student/notifications'
-import { Route as AuthenticatedStudentHistoryRouteImport } from './routes/_authenticated/student/history'
-import { Route as AuthenticatedStudentApplyRouteImport } from './routes/_authenticated/student/apply'
-import { Route as AuthenticatedStudentActiveRouteImport } from './routes/_authenticated/student/active'
-import { Route as AuthenticatedSecurityLogsRouteImport } from './routes/_authenticated/security/logs'
-import { Route as AuthenticatedMentorHistoryRouteImport } from './routes/_authenticated/mentor/history'
-import { Route as AuthenticatedHodHistoryRouteImport } from './routes/_authenticated/hod/history'
-import { Route as AuthenticatedHodActiveRouteImport } from './routes/_authenticated/hod/active'
-import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin/users'
-import { Route as AuthenticatedAdminRequestsRouteImport } from './routes/_authenticated/admin/requests'
-import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin/logs'
 import { Route as AuthenticatedAdminImportRouteImport } from './routes/_authenticated/admin/import'
+import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin/logs'
+import { Route as AuthenticatedAdminRequestsRouteImport } from './routes/_authenticated/admin/requests'
+import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin/users'
+import { Route as AuthenticatedHodIndexRouteImport } from './routes/_authenticated/hod/index'
+import { Route as AuthenticatedHodActiveRouteImport } from './routes/_authenticated/hod/active'
+import { Route as AuthenticatedHodHistoryRouteImport } from './routes/_authenticated/hod/history'
+import { Route as AuthenticatedMentorIndexRouteImport } from './routes/_authenticated/mentor/index'
+import { Route as AuthenticatedMentorHistoryRouteImport } from './routes/_authenticated/mentor/history'
+import { Route as AuthenticatedSecurityIndexRouteImport } from './routes/_authenticated/security/index'
+import { Route as AuthenticatedSecurityLogsRouteImport } from './routes/_authenticated/security/logs'
+import { Route as AuthenticatedStudentIndexRouteImport } from './routes/_authenticated/student/index'
+import { Route as AuthenticatedStudentActiveRouteImport } from './routes/_authenticated/student/active'
+import { Route as AuthenticatedStudentApplyRouteImport } from './routes/_authenticated/student/apply'
+import { Route as AuthenticatedStudentHistoryRouteImport } from './routes/_authenticated/student/history'
+import { Route as AuthenticatedStudentNotificationsRouteImport } from './routes/_authenticated/student/notifications'
+import { Route as ApiIntegrationAttendanceSyncRouteImport } from './routes/api/integration/attendance-sync'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -67,43 +56,24 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudentSignupRoute = StudentSignupRouteImport.update({
-  id: '/student/signup',
-  path: '/student/signup',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StudentLoginRoute = StudentLoginRouteImport.update({
-  id: '/student/login',
-  path: '/student/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MentorSignupRoute = MentorSignupRouteImport.update({
-  id: '/mentor/signup',
-  path: '/mentor/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MentorLoginRoute = MentorLoginRouteImport.update({
-  id: '/mentor/login',
-  path: '/mentor/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HodSignupRoute = HodSignupRouteImport.update({
-  id: '/hod/signup',
-  path: '/hod/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HodLoginRoute = HodLoginRouteImport.update({
-  id: '/hod/login',
-  path: '/hod/login',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -111,89 +81,50 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedStudentIndexRoute =
-  AuthenticatedStudentIndexRouteImport.update({
-    id: '/student/',
-    path: '/student/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedSecurityIndexRoute =
-  AuthenticatedSecurityIndexRouteImport.update({
-    id: '/security/',
-    path: '/security/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedMentorIndexRoute =
-  AuthenticatedMentorIndexRouteImport.update({
-    id: '/mentor/',
-    path: '/mentor/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedHodIndexRoute = AuthenticatedHodIndexRouteImport.update({
-  id: '/hod/',
-  path: '/hod/',
-  getParentRoute: () => AuthenticatedRoute,
+const HodLoginRoute = HodLoginRouteImport.update({
+  id: '/hod/login',
+  path: '/hod/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HodSignupRoute = HodSignupRouteImport.update({
+  id: '/hod/signup',
+  path: '/hod/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentorLoginRoute = MentorLoginRouteImport.update({
+  id: '/mentor/login',
+  path: '/mentor/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentorSignupRoute = MentorSignupRouteImport.update({
+  id: '/mentor/signup',
+  path: '/mentor/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentLoginRoute = StudentLoginRouteImport.update({
+  id: '/student/login',
+  path: '/student/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentSignupRoute = StudentSignupRouteImport.update({
+  id: '/student/signup',
+  path: '/student/signup',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const ApiIntegrationAttendanceSyncRoute =
-  ApiIntegrationAttendanceSyncRouteImport.update({
-    id: '/api/integration/attendance-sync',
-    path: '/api/integration/attendance-sync',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedStudentNotificationsRoute =
-  AuthenticatedStudentNotificationsRouteImport.update({
-    id: '/student/notifications',
-    path: '/student/notifications',
+const AuthenticatedAdminImportRoute =
+  AuthenticatedAdminImportRouteImport.update({
+    id: '/admin/import',
+    path: '/admin/import',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedStudentHistoryRoute =
-  AuthenticatedStudentHistoryRouteImport.update({
-    id: '/student/history',
-    path: '/student/history',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedStudentApplyRoute =
-  AuthenticatedStudentApplyRouteImport.update({
-    id: '/student/apply',
-    path: '/student/apply',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedStudentActiveRoute =
-  AuthenticatedStudentActiveRouteImport.update({
-    id: '/student/active',
-    path: '/student/active',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedSecurityLogsRoute =
-  AuthenticatedSecurityLogsRouteImport.update({
-    id: '/security/logs',
-    path: '/security/logs',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedMentorHistoryRoute =
-  AuthenticatedMentorHistoryRouteImport.update({
-    id: '/mentor/history',
-    path: '/mentor/history',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-const AuthenticatedHodHistoryRoute = AuthenticatedHodHistoryRouteImport.update({
-  id: '/hod/history',
-  path: '/hod/history',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedHodActiveRoute = AuthenticatedHodActiveRouteImport.update({
-  id: '/hod/active',
-  path: '/hod/active',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
-const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
-  id: '/admin/users',
-  path: '/admin/users',
+const AuthenticatedAdminLogsRoute = AuthenticatedAdminLogsRouteImport.update({
+  id: '/admin/logs',
+  path: '/admin/logs',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedAdminRequestsRoute =
@@ -202,16 +133,85 @@ const AuthenticatedAdminRequestsRoute =
     path: '/admin/requests',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedAdminLogsRoute = AuthenticatedAdminLogsRouteImport.update({
-  id: '/admin/logs',
-  path: '/admin/logs',
+const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedAdminImportRoute =
-  AuthenticatedAdminImportRouteImport.update({
-    id: '/admin/import',
-    path: '/admin/import',
+const AuthenticatedHodIndexRoute = AuthenticatedHodIndexRouteImport.update({
+  id: '/hod/',
+  path: '/hod/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedHodActiveRoute = AuthenticatedHodActiveRouteImport.update({
+  id: '/hod/active',
+  path: '/hod/active',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedHodHistoryRoute = AuthenticatedHodHistoryRouteImport.update({
+  id: '/hod/history',
+  path: '/hod/history',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedMentorIndexRoute =
+  AuthenticatedMentorIndexRouteImport.update({
+    id: '/mentor/',
+    path: '/mentor/',
     getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMentorHistoryRoute =
+  AuthenticatedMentorHistoryRouteImport.update({
+    id: '/mentor/history',
+    path: '/mentor/history',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedSecurityIndexRoute =
+  AuthenticatedSecurityIndexRouteImport.update({
+    id: '/security/',
+    path: '/security/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedSecurityLogsRoute =
+  AuthenticatedSecurityLogsRouteImport.update({
+    id: '/security/logs',
+    path: '/security/logs',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedStudentIndexRoute =
+  AuthenticatedStudentIndexRouteImport.update({
+    id: '/student/',
+    path: '/student/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedStudentActiveRoute =
+  AuthenticatedStudentActiveRouteImport.update({
+    id: '/student/active',
+    path: '/student/active',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedStudentApplyRoute =
+  AuthenticatedStudentApplyRouteImport.update({
+    id: '/student/apply',
+    path: '/student/apply',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedStudentHistoryRoute =
+  AuthenticatedStudentHistoryRouteImport.update({
+    id: '/student/history',
+    path: '/student/history',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedStudentNotificationsRoute =
+  AuthenticatedStudentNotificationsRouteImport.update({
+    id: '/student/notifications',
+    path: '/student/notifications',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const ApiIntegrationAttendanceSyncRoute =
+  ApiIntegrationAttendanceSyncRouteImport.update({
+    id: '/api/integration/attendance-sync',
+    path: '/api/integration/attendance-sync',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -437,39 +437,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -479,53 +451,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/student/signup': {
-      id: '/student/signup'
-      path: '/student/signup'
-      fullPath: '/student/signup'
-      preLoaderRoute: typeof StudentSignupRouteImport
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/student/login': {
-      id: '/student/login'
-      path: '/student/login'
-      fullPath: '/student/login'
-      preLoaderRoute: typeof StudentLoginRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mentor/signup': {
-      id: '/mentor/signup'
-      path: '/mentor/signup'
-      fullPath: '/mentor/signup'
-      preLoaderRoute: typeof MentorSignupRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mentor/login': {
-      id: '/mentor/login'
-      path: '/mentor/login'
-      fullPath: '/mentor/login'
-      preLoaderRoute: typeof MentorLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hod/signup': {
-      id: '/hod/signup'
-      path: '/hod/signup'
-      fullPath: '/hod/signup'
-      preLoaderRoute: typeof HodSignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hod/login': {
-      id: '/hod/login'
-      path: '/hod/login'
-      fullPath: '/hod/login'
-      preLoaderRoute: typeof HodLoginRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/dashboard': {
@@ -535,33 +493,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/student/': {
-      id: '/_authenticated/student/'
-      path: '/student'
-      fullPath: '/student/'
-      preLoaderRoute: typeof AuthenticatedStudentIndexRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/hod/login': {
+      id: '/hod/login'
+      path: '/hod/login'
+      fullPath: '/hod/login'
+      preLoaderRoute: typeof HodLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/security/': {
-      id: '/_authenticated/security/'
-      path: '/security'
-      fullPath: '/security/'
-      preLoaderRoute: typeof AuthenticatedSecurityIndexRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/hod/signup': {
+      id: '/hod/signup'
+      path: '/hod/signup'
+      fullPath: '/hod/signup'
+      preLoaderRoute: typeof HodSignupRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/mentor/': {
-      id: '/_authenticated/mentor/'
-      path: '/mentor'
-      fullPath: '/mentor/'
-      preLoaderRoute: typeof AuthenticatedMentorIndexRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/mentor/login': {
+      id: '/mentor/login'
+      path: '/mentor/login'
+      fullPath: '/mentor/login'
+      preLoaderRoute: typeof MentorLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/hod/': {
-      id: '/_authenticated/hod/'
-      path: '/hod'
-      fullPath: '/hod/'
-      preLoaderRoute: typeof AuthenticatedHodIndexRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/mentor/signup': {
+      id: '/mentor/signup'
+      path: '/mentor/signup'
+      fullPath: '/mentor/signup'
+      preLoaderRoute: typeof MentorSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/login': {
+      id: '/student/login'
+      path: '/student/login'
+      fullPath: '/student/login'
+      preLoaderRoute: typeof StudentLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/signup': {
+      id: '/student/signup'
+      path: '/student/signup'
+      fullPath: '/student/signup'
+      preLoaderRoute: typeof StudentSignupRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -570,81 +542,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/api/integration/attendance-sync': {
-      id: '/api/integration/attendance-sync'
-      path: '/api/integration/attendance-sync'
-      fullPath: '/api/integration/attendance-sync'
-      preLoaderRoute: typeof ApiIntegrationAttendanceSyncRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/student/notifications': {
-      id: '/_authenticated/student/notifications'
-      path: '/student/notifications'
-      fullPath: '/student/notifications'
-      preLoaderRoute: typeof AuthenticatedStudentNotificationsRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/student/history': {
-      id: '/_authenticated/student/history'
-      path: '/student/history'
-      fullPath: '/student/history'
-      preLoaderRoute: typeof AuthenticatedStudentHistoryRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/student/apply': {
-      id: '/_authenticated/student/apply'
-      path: '/student/apply'
-      fullPath: '/student/apply'
-      preLoaderRoute: typeof AuthenticatedStudentApplyRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/student/active': {
-      id: '/_authenticated/student/active'
-      path: '/student/active'
-      fullPath: '/student/active'
-      preLoaderRoute: typeof AuthenticatedStudentActiveRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/security/logs': {
-      id: '/_authenticated/security/logs'
-      path: '/security/logs'
-      fullPath: '/security/logs'
-      preLoaderRoute: typeof AuthenticatedSecurityLogsRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/mentor/history': {
-      id: '/_authenticated/mentor/history'
-      path: '/mentor/history'
-      fullPath: '/mentor/history'
-      preLoaderRoute: typeof AuthenticatedMentorHistoryRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/hod/history': {
-      id: '/_authenticated/hod/history'
-      path: '/hod/history'
-      fullPath: '/hod/history'
-      preLoaderRoute: typeof AuthenticatedHodHistoryRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/hod/active': {
-      id: '/_authenticated/hod/active'
-      path: '/hod/active'
-      fullPath: '/hod/active'
-      preLoaderRoute: typeof AuthenticatedHodActiveRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/admin/users': {
-      id: '/_authenticated/admin/users'
-      path: '/admin/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/admin/requests': {
-      id: '/_authenticated/admin/requests'
-      path: '/admin/requests'
-      fullPath: '/admin/requests'
-      preLoaderRoute: typeof AuthenticatedAdminRequestsRouteImport
+    '/_authenticated/admin/import': {
+      id: '/_authenticated/admin/import'
+      path: '/admin/import'
+      fullPath: '/admin/import'
+      preLoaderRoute: typeof AuthenticatedAdminImportRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/admin/logs': {
@@ -654,12 +556,110 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminLogsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/admin/import': {
-      id: '/_authenticated/admin/import'
-      path: '/admin/import'
-      fullPath: '/admin/import'
-      preLoaderRoute: typeof AuthenticatedAdminImportRouteImport
+    '/_authenticated/admin/requests': {
+      id: '/_authenticated/admin/requests'
+      path: '/admin/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AuthenticatedAdminRequestsRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/users': {
+      id: '/_authenticated/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/hod/': {
+      id: '/_authenticated/hod/'
+      path: '/hod'
+      fullPath: '/hod/'
+      preLoaderRoute: typeof AuthenticatedHodIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/hod/active': {
+      id: '/_authenticated/hod/active'
+      path: '/hod/active'
+      fullPath: '/hod/active'
+      preLoaderRoute: typeof AuthenticatedHodActiveRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/hod/history': {
+      id: '/_authenticated/hod/history'
+      path: '/hod/history'
+      fullPath: '/hod/history'
+      preLoaderRoute: typeof AuthenticatedHodHistoryRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/mentor/': {
+      id: '/_authenticated/mentor/'
+      path: '/mentor'
+      fullPath: '/mentor/'
+      preLoaderRoute: typeof AuthenticatedMentorIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/mentor/history': {
+      id: '/_authenticated/mentor/history'
+      path: '/mentor/history'
+      fullPath: '/mentor/history'
+      preLoaderRoute: typeof AuthenticatedMentorHistoryRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/security/': {
+      id: '/_authenticated/security/'
+      path: '/security'
+      fullPath: '/security/'
+      preLoaderRoute: typeof AuthenticatedSecurityIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/security/logs': {
+      id: '/_authenticated/security/logs'
+      path: '/security/logs'
+      fullPath: '/security/logs'
+      preLoaderRoute: typeof AuthenticatedSecurityLogsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/student/': {
+      id: '/_authenticated/student/'
+      path: '/student'
+      fullPath: '/student/'
+      preLoaderRoute: typeof AuthenticatedStudentIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/student/active': {
+      id: '/_authenticated/student/active'
+      path: '/student/active'
+      fullPath: '/student/active'
+      preLoaderRoute: typeof AuthenticatedStudentActiveRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/student/apply': {
+      id: '/_authenticated/student/apply'
+      path: '/student/apply'
+      fullPath: '/student/apply'
+      preLoaderRoute: typeof AuthenticatedStudentApplyRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/student/history': {
+      id: '/_authenticated/student/history'
+      path: '/student/history'
+      fullPath: '/student/history'
+      preLoaderRoute: typeof AuthenticatedStudentHistoryRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/student/notifications': {
+      id: '/_authenticated/student/notifications'
+      path: '/student/notifications'
+      fullPath: '/student/notifications'
+      preLoaderRoute: typeof AuthenticatedStudentNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/api/integration/attendance-sync': {
+      id: '/api/integration/attendance-sync'
+      path: '/api/integration/attendance-sync'
+      fullPath: '/api/integration/attendance-sync'
+      preLoaderRoute: typeof ApiIntegrationAttendanceSyncRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }

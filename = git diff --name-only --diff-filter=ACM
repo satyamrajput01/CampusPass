@@ -1,0 +1,23 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/admin.functions.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/api/example.functions.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/outpass.functions.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/lib/signup.functions.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/routeTree.gen.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/routes/_authenticated/security/index.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/routes/api/integration/attendance-sync.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/start.ts', LF will be replaced by CRLF the next time Git touches it
+ .gitignore                                    |    5 [32m+[m
+ package-lock.json                             | 2372 [32m+++++++++++[m[31m--------------[m
+ package.json                                  |    4 [32m+[m[31m-[m
+ src/lib/admin.functions.ts                    |    2 [32m+[m[31m-[m
+ src/lib/api/example.functions.ts              |    2 [32m+[m[31m-[m
+ src/lib/outpass.functions.ts                  |   20 [32m+[m[31m-[m
+ src/lib/signup.functions.ts                   |    6 [32m+[m[31m-[m
+ src/routeTree.gen.ts                          |  562 [32m+++[m[31m---[m
+ src/routes/_authenticated/security/index.tsx  |    2 [31m-[m
+ src/routes/api/integration/attendance-sync.ts |    9 [32m+[m[31m-[m
+ src/start.ts                                  |    8 [32m+[m[31m-[m
+ 11 files changed, 1324 insertions(+), 1668 deletions(-)

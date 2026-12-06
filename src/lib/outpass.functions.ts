@@ -188,7 +188,7 @@ function generatePassId() {
 
 export const submitOutpass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         reason: z.string().trim().min(3).max(500),
@@ -344,7 +344,7 @@ export const getMyActivePass = createServerFn({ method: "GET" })
 
 export const getRequestDetail = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { data: r } = await supabase
@@ -403,7 +403,7 @@ export const listMentorQueue = createServerFn({ method: "GET" })
 
 export const mentorDecision = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         request_id: z.string().uuid(),
@@ -559,7 +559,7 @@ export const listHodQueue = createServerFn({ method: "GET" })
 
 export const hodDecision = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         request_id: z.string().uuid(),
@@ -676,7 +676,7 @@ export const hodDecision = createServerFn({ method: "POST" })
 
 export const revokePass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         request_id: z.string().uuid(),
@@ -733,7 +733,7 @@ export const revokePass = createServerFn({ method: "POST" })
 // ---- SECURITY ----
 export const verifyToken = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ token: z.string().min(8).max(200) }).parse(d))
+  .validator((d) => z.object({ token: z.string().min(8).max(200) }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -800,8 +800,6 @@ export const verifyToken = createServerFn({ method: "POST" })
     // Final trim after extraction
     normalizedToken = normalizedToken.replace(ZERO_WIDTH_REGEX, "").trim();
 
-    console.log("[verifyToken] entered token (raw):", enteredTokenRaw);
-    console.log("[verifyToken] normalized token:", normalizedToken);
     console.log("[verifyToken] normalized token length:", normalizedToken.length);
     console.log("[verifyToken] wrapper detected:", wrapperDetected);
 
@@ -811,10 +809,6 @@ export const verifyToken = createServerFn({ method: "POST" })
       .eq("secure_token", normalizedToken)
       .maybeSingle();
 
-    console.log(
-      "[verifyToken] query result:",
-      r ? { id: r.id, pass_id: r.pass_id, status: r.status } : null,
-    );
     if (!r) return { valid: false, reason: "NOT_FOUND" as const };
 
     // lazy expire
@@ -879,7 +873,7 @@ export const verifyToken = createServerFn({ method: "POST" })
 
 export const markPassUsed = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ request_id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ request_id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     // Verify the caller is authorized (security or admin via user_roles)
